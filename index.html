@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets - D Edition (2026)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e94560;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+            font-size: 2.5rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background-color: rgba(233, 69, 96, 0.2);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .word-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .word-cell:hover {
+            color: #e94560;
+            transform: translateX(5px);
+        }
+        
+        .image-cell {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+        
+        .red-flag-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            animation: hueGlow 4s infinite alternate;
+        }
+        
+        @keyframes hueGlow {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 5px rgba(233, 69, 96, 0.5);
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(150%);
+                box-shadow: 0 0 15px rgba(233, 69, 96, 0.8);
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(120%);
+                box-shadow: 0 0 10px rgba(233, 69, 96, 0.6);
+            }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #c23652;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(233, 69, 96, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .voice-indicator.active {
+            display: flex;
+        }
+        
+        .voice-indicator.speaking {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .voice-icon {
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .voice-icon::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #e94560;
+            animation: wave 1s infinite;
+        }
+        
+        @keyframes wave {
+            0% { height: 20%; }
+            50% { height: 80%; }
+            100% { height: 20%; }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Red Flag Alphabets - D Edition (2026)</h1>
+        
+        <div class="controls">
+            <button id="maleVoiceBtn">Lalaki Boses</button>
+            <button id="femaleVoiceBtn">Babae Boses</button>
+            <button id="stopVoiceBtn">Itigil ang Boses</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Red Flag</th>
+                        <th>Larawan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="word-cell" data-text="Detachment">Detachment</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/detachment/100/100.jpg" alt="Detachment" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="word-cell" data-text="Divorce papers">Divorce papers</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/divorce/100/100.jpg" alt="Divorce papers" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="word-cell" data-text="Die is cast">Die is cast</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/diecast/100/100.jpg" alt="Die is cast" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="word-cell" data-text="Doubt">Doubt</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/doubt/100/100.jpg" alt="Doubt" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="word-cell" data-text="Disloyalty">Disloyalty</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/disloyalty/100/100.jpg" alt="Disloyalty" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="word-cell" data-text="Dishonesty">Dishonesty</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/dishonesty/100/100.jpg" alt="Dishonesty" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="word-cell" data-text="Deceitful">Deceitful</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/deceitful/100/100.jpg" alt="Deceitful" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="word-cell" data-text="Drain">Drain</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/drain/100/100.jpg" alt="Drain" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="word-cell" data-text="Deadly ex">Deadly ex</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/deadlyex/100/100.jpg" alt="Deadly ex" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="word-cell" data-text="Dumami ex ninakawan tayo sa isla">Dumami ex ninakawan tayo sa isla</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/exisland/100/100.jpg" alt="Dumami ex ninakawan tayo sa isla" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="word-cell" data-text="Dadami ex na may third party">Dadami ex na may third party</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/thirdparty/100/100.jpg" alt="Dadami ex na may third party" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="word-cell" data-text="Damn">Damn</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/damn/100/100.jpg" alt="Damn" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="word-cell" data-text="Duwag">Duwag</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/duwag/100/100.jpg" alt="Duwag" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="word-cell" data-text="Disgrasya">Disgrasya</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/disgrasya/100/100.jpg" alt="Disgrasya" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="word-cell" data-text="Demonyo">Demonyo</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/demonyo/100/100.jpg" alt="Demonyo" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="word-cell" data-text="Damihin mo ex mo">Damihin mo ex mo</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/damihin/100/100.jpg" alt="Damihin mo ex mo" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="word-cell" data-text="Disputable">Disputable</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/disputable/100/100.jpg" alt="Disputable" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="word-cell" data-text="Dead">Dead</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/dead/100/100.jpg" alt="Dead" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="word-cell" data-text="Dead spark may lamat na">Dead spark may lamat na</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/deadspark/100/100.jpg" alt="Dead spark may lamat na" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="word-cell" data-text="Dumper">Dumper</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/dumper/100/100.jpg" alt="Dumper" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="word-cell" data-text="Desperada">Desperada</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/desperada/100/100.jpg" alt="Desperada" class="red-flag-image"></td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="word-cell" data-text="Dadami adultery">Dadami adultery</td>
+                        <td class="image-cell"><img src="https://picsum.photos/seed/adultery/100/100.jpg" alt="Dadami adultery" class="red-flag-image"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="voice-indicator" id="voiceIndicator">
+            <div class="voice-icon"></div>
+            <span id="voiceText">Nagsasalita...</span>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Red Flag Alphabets - D Edition. Lahat ng karapatan ay nakalaan.</p>
+            <p>Mag-ingat sa mga red flags sa relasyon!</p>
+        </div>
+    </div>
+
+    <script>
+        // Text-to-speech functionality
+        let currentVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+        let speechSynthesis = window.speechSynthesis;
+        
+        // Initialize voices
+        function initializeVoices() {
+            const voices = speechSynthesis.getVoices();
+            
+            // Try to find Filipino/Tagalog voices first
+            maleVoice = voices.find(voice => voice.name.includes('Filipino') && voice.name.includes('Male')) || 
+                        voices.find(voice => voice.lang.includes('fil') || voice.lang.includes('tl')) ||
+                        voices.find(voice => voice.name.includes('Male')) || voices[0];
+                        
+            femaleVoice = voices.find(voice => voice.name.includes('Filipino') && voice.name.includes('Female')) || 
+                         voices.find(voice => voice.lang.includes('fil') || voice.lang.includes('tl')) ||
+                         voices.find(voice => voice.name.includes('Female')) || voices[1];
+            
+            // Default to male voice
+            currentVoice = maleVoice;
+        }
+        
+        // Wait for voices to be loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = initializeVoices;
+        } else {
+            initializeVoices();
+        }
+        
+        // Function to speak text
+        function speakText(text) {
+            // Cancel any ongoing speech
+            speechSynthesis.cancel();
+            
+            // Create a new utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fil-PH'; // Filipino language
+            utterance.rate = 0.9; // Slightly slower for clarity
+            utterance.pitch = currentVoice === maleVoice ? 0.8 : 1.2; // Different pitch for male/female
+            utterance.voice = currentVoice;
+            
+            // Show voice indicator
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const voiceText = document.getElementById('voiceText');
+            voiceText.textContent = `Nagsasalita ang ${currentVoice === maleVoice ? 'lalaki' : 'babae'} boses...`;
+            voiceIndicator.classList.add('active', 'speaking');
+            
+            // Handle speech events
+            utterance.onend = function() {
+                voiceIndicator.classList.remove('speaking');
+                setTimeout(() => {
+                    voiceIndicator.classList.remove('active');
+                }, 1000);
+            };
+            
+            // Start speaking
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Add click event to word cells
+        document.querySelectorAll('.word-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+        
+        // Voice selection buttons
+        document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+            currentVoice = maleVoice;
+            speakText('Lalaki boses ang napili.');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+            currentVoice = femaleVoice;
+            speakText('Babae boses ang napili.');
+        });
+        
+        document.getElementById('stopVoiceBtn').addEventListener('click', function() {
+            speechSynthesis.cancel();
+            document.getElementById('voiceIndicator').classList.remove('active', 'speaking');
+        });
+    </script>
+</body>
+</html>
